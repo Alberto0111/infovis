@@ -4,108 +4,125 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Preferencia de ingredientes de pizza por género</title>
-  <script src="https://jsdelivr.net"></script>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background-color: #f8fafc;
+      color: #1e293b;
       display: flex;
       justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 20px;
-    }
-    .chart-container {
-      background: #ffffff;
       padding: 24px;
+      margin: 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 28px;
       border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
       width: 100%;
-      max-width: 850px;
-      height: 750px;
+      max-width: 820px;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 8px 0;
+      text-align: center;
+    }
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .label {
+      text-align: right;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-left: 1px solid #cbd5e1;
+      padding-left: 6px;
+    }
+    .bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bar {
+      height: 14px;
+      border-radius: 0 4px 4px 0;
+      transition: width 0.4s ease;
+    }
+    .male { background-color: #3b82f6; }
+    .female { background-color: #ec4899; }
+    .val {
+      font-size: 12px;
+      color: #475569;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
 
-<div class="chart-container">
-  <canvas id="pizzaChart"></canvas>
+<div class="card">
+  <h1>Preferencia de ingredientes de pizza por género (%)</h1>
+  <div class="legend">
+    <div class="legend-item"><span class="dot male"></span> Hombres (Male)</div>
+    <div class="legend-item"><span class="dot female"></span> Mujeres (Female)</div>
+  </div>
+  <div id="chart"></div>
 </div>
 
 <script>
-  const ctx = document.getElementById('pizzaChart').getContext('2d');
-
-  const labels = [
+  const toppings = Array.of(
     'Mushrooms', 'Onion', 'Ham', 'Peppers', 'Chicken',
     'Pepperoni', 'Tomato', 'Bacon', 'Pineapple', 'Sweetcorn',
     'Beef', 'Olives', 'Chillies', 'Jalapenos', 'Spinach',
     'Pork', 'Tuna', 'Anchovies', 'Something else'
-  ];
+  );
+  const male = Array.of(63, 62, 66, 63, 60, 66, 49, 56, 40, 38, 47, 33, 42, 39, 20, 34, 23, 21, 12);
+  const female = Array.of(68, 63, 56, 57, 52, 46, 54, 43, 44, 46, 26, 32, 22, 21, 32, 17, 21, 15, 10);
 
-  const maleData =;
-  const femaleData =;
+  const container = document.getElementById('chart');
 
-  new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: labels,
-      datasets: [
-        {
-          label: 'Hombres (Male)',
-          data: maleData,
-          backgroundColor: '#3b82f6',
-          borderRadius: 4
-        },
-        {
-          label: 'Mujeres (Female)',
-          data: femaleData,
-          backgroundColor: '#ec4899',
-          borderRadius: 4
-        }
-      ]
-    },
-    options: {
-      indexAxis: 'y',
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        title: {
-          display: true,
-          text: 'Preferencia de ingredientes de pizza por género (%)',
-          font: { size: 18, weight: 'bold' },
-          padding: { bottom: 16 }
-        },
-        tooltip: {
-          callbacks: {
-            label: function(context) {
-              return `${context.dataset.label}: ${context.parsed.x}%`;
-            }
-          }
-        }
-      },
-      scales: {
-        x: {
-          beginAtZero: true,
-          max: 80,
-          title: {
-            display: true,
-            text: 'Preferencia (%)',
-            font: { weight: 'bold' }
-          },
-          ticks: {
-            callback: value => value + '%'
-          }
-        },
-        y: {
-          title: {
-            display: true,
-            text: 'Ingrediente (Topping)',
-            font: { weight: 'bold' }
-          }
-        }
-      }
-    }
+  toppings.forEach((name, i) => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = `
+      <div class="label">${name}</div>
+      <div class="bars">
+        <div class="bar-wrap">
+          <div class="bar male" style="width: ${male.at(i)}%"></div>
+          <span class="val">${male.at(i)}%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar female" style="width: ${female.at(i)}%"></div>
+          <span class="val">${female.at(i)}%</span>
+        </div>
+      </div>
+    `;
+    container.appendChild(row);
   });
 </script>
 

@@ -1,162 +1,25 @@
 <!DOCTYPE html>
-<html lang="es">
+<html>
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>¿Cuál es tu esencia cafetera? · Un diario de café con Colombian Flare</title>
-  <meta name="description" content="Un test de personalidad cafetera y 15 días de datos personales de consumo de café, visualizados.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <meta name="viewport" content="width=device-width">
+  <title>Mis trabajos de infovis</title>
 </head>
 <body>
-
-<!-- ============ 1. INTRO ============ -->
-<header class="hero" id="inicio">
-  <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="big-cup" aria-hidden="true">
-    <div class="cup-body"><div class="cup-coffee"></div></div>
-    <div class="cup-handle"></div>
-    <div class="cup-plate"></div>
+  <h1>RAWGraphs</h1>
+  <object data="./sankey.svg" type="image/svg+xml"></object>
+  <h1>Flourish</h1>
+  <div class="flourish-embed flourish-chart" data-src="visualisation/31070017">
+    <script src="https://public.flourish.studio/resources/embed.js"></script>
+    <noscript><img src="https://public.flourish.studio/visualisation/31070017/thumbnail" width="100%" alt="chart visualization" /></noscript>
   </div>
-  <p class="eyebrow">Visualización de Datos Personales · 2026</p>
-  <h1>¿Quieres conocer tu <em>esencia cafetera</em>?</h1>
-  <p class="lead">Cinco preguntas, cero juicios (bueno, quizá alguno).
-    Descubre qué tipo de cafetero eres y después mira qué dicen
-    <strong>mis</strong> datos sobre mí: 46 cafés registrados taza por taza.</p>
-  <button class="btn btn-primary" id="btn-start">Empezar el test ☕</button>
-  <a class="skip" href="#diario">Prefiero ir directo a los datos ↓</a>
-</header>
-
-<!-- ============ 2. TEST ============ -->
-<section class="quiz" id="test" hidden>
-  <div class="quiz-card">
-    <div class="quiz-progress" aria-hidden="true">
-      <div class="mini-cup"><div class="mini-fill" id="quiz-fill"></div></div>
-      <span id="quiz-step">1 / 5</span>
-    </div>
-    <h2 id="quiz-question"></h2>
-    <div class="quiz-options" id="quiz-options" role="group"></div>
+  <div class="flourish-fallback" data-for="visualisation/31070017"><a href="https://public.flourish.studio/visualisation/31070017/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31070017/visualisation.json?ref=embed-script</a></div>
+  <div class="flourish-embed flourish-chart" data-src="visualisation/31070442"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31070442/thumbnail" width="100%" alt="chart visualization" /></noscript></div><div class="flourish-fallback" data-for="visualisation/31070442"><a href="https://public.flourish.studio/visualisation/31070442/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31070442/visualisation.json?ref=embed-script</a></div>
+  <h1>DataWrapper</h1>
+  <div style="min-height:426px" id="datawrapper-vis-cCmNt">
+    <script type="text/javascript" defer src="https://datawrapper.dwcdn.net/cCmNt/embed.js" charset="utf-8" data-target="#datawrapper-vis-cCmNt"></script><noscript><img src="https://datawrapper.dwcdn.net/cCmNt/full.png" alt="What Toppings Do Men and Women Choose for Their Pizza? (Range Plot)" /></noscript>
   </div>
-</section>
-
-<!-- ============ 3. RESULTADO ============ -->
-<section class="result" id="resultado" hidden>
-  <div class="result-card">
-    <p class="eyebrow">Tu esencia cafetera es…</p>
-    <div class="result-emoji" id="result-emoji"></div>
-    <h2 id="result-title"></h2>
-    <p id="result-text"></p>
-    <div class="flare-meter">
-      <span>Colombian Flare</span>
-      <div class="flare-bar"><div class="flare-fill" id="flare-fill"></div></div>
-      <span id="flare-label"></span>
-    </div>
-    <p class="match" id="result-match"></p>
-    <div class="result-actions">
-      <a class="btn btn-primary" href="#diario">¿Y tú quién eres? Ver mis datos ↓</a>
-      <button class="btn btn-ghost" id="btn-retry">Repetir el test</button>
-    </div>
-  </div>
-</section>
-
-<main>
-<!-- ============ 4. DIARIO (Dear Data) ============ -->
-<section class="chapter" id="diario">
-  <p class="eyebrow">Capítulo 1 · Los datos</p>
-  <h2>¿Cómo se ven 15 días de café, taza por taza?</h2>
-  <p class="intro-text">Del <strong>27 de noviembre al 11 de diciembre de 2026</strong> anoté cada café que tomé:
-    la fecha, la preparación, dónde lo tomé (en casa, por delivery o afuera), qué me pareció
-    y si tenía <strong>Colombian Flare</strong>, es decir, si el café era colombiano.
-    Soy colombiano y vivo en Argentina, así que esa pregunta no podía faltar.</p>
-
-  <div class="kpis" id="kpis"></div>
-
-  <figure class="diary-wrap">
-    <div class="diary" id="diary" role="img" aria-label="Calendario de cafés: una columna por día, una taza por café"></div>
-    <figcaption class="diary-legend" id="diary-legend"></figcaption>
-  </figure>
-</section>
-
-<!-- ============ 5. LAS 4 VISUALIZACIONES ============ -->
-<section class="chapter" id="viz-flourish">
-  <p class="eyebrow">Capítulo 2 · El ritmo <span class="tool tool-flourish">Flourish</span></p>
-  <h2>¿Cuántos cafés tomé cada día, y dónde?</h2>
-  <div class="embed" data-embed="flourish"></div>
-  <div class="reading">
-    <h3>Lo que veo</h3>
-    <p>Casi siempre fueron <strong>3 cafés por día</strong> (en promedio 3,1). Hubo cuatro días con 4 y solo uno
-      bajó a 1, un domingo. El color dice más: <strong>afuera domina</strong>. 30 de 46 cafés (65%) fueron
-      en una cafetería.</p>
-  </div>
-</section>
-
-<section class="chapter" id="viz-rawgraphs">
-  <p class="eyebrow">Capítulo 3 · El recorrido <span class="tool tool-raw">RAWGraphs</span></p>
-  <h2>¿De dónde sale cada café y cómo termina sabiendo?</h2>
-  <div class="embed" data-embed="rawgraphs"></div>
-  <div class="reading">
-    <h3>Lo que veo</h3>
-    <p>Los caminos casi no se cruzan: <strong>en casa solo tomo espresso</strong> (11 de 11) y es el que
-      más me divide (6 "ahí va", 5 "rico"). Afuera, el <strong>latte</strong> es la apuesta segura:
-      14 de 18 me parecieron ricos. Los dos únicos cafés "malos" fueron un macchiato por delivery y un café con leche.</p>
-  </div>
-</section>
-
-<section class="chapter" id="viz-datawrapper">
-  <p class="eyebrow">Capítulo 4 · El orgullo <span class="tool tool-dw">Datawrapper</span></p>
-  <h2>¿El café colombiano me sabe más rico?</h2>
-  <div class="embed" data-embed="datawrapper"></div>
-  <div class="reading">
-    <h3>Lo que veo</h3>
-    <p>Parece que sí <span class="flag"></span>. El <strong>75%</strong> de los cafés con Colombian Flare fueron "ricos" (9 de 12), contra el
-      <strong>53%</strong> del resto (18 de 34). Además, ninguno colombiano fue "malo". Un detalle: los 12 colombianos
-      fueron <strong>lattes tomados afuera</strong>, así que puede que esté comparando más el lugar que el grano.
-      Con 12 cafés no hay ciencia, pero sí hay patria.</p>
-  </div>
-</section>
-
-<section class="chapter" id="viz-tableau">
-  <p class="eyebrow">Capítulo 5 · El ritual <span class="tool tool-tableau">Tableau</span></p>
-  <h2>¿Con qué café arranco el día y con cuál lo sigo?</h2>
-  <div class="embed" data-embed="tableau"></div>
-  <div class="reading">
-    <h3>Lo que veo</h3>
-    <p>El <strong>espresso de casa abre el día</strong>: 7 de los 11 fueron mi primer café. El segundo es
-      territorio del <strong>latte</strong> (10 de 14 segundos cafés), y del tercero en adelante
-      aparecen cappuccinos, macchiatos y cafés con leche.</p>
-  </div>
-</section>
-
-<!-- ============ 6. CONCLUSIÓN ============ -->
-<section class="chapter verdict" id="veredicto">
-  <p class="eyebrow">Veredicto</p>
-  <h2>¿Cuál es, entonces, <em>mi</em> esencia cafetera?</h2>
-  <div class="verdict-card">
-    <div class="result-emoji">🧭</div>
-    <h3>Nómade del Latte <span class="flare-tag">con Colombian Flare</span></h3>
-    <ul>
-      <li><strong>Nómade:</strong> 2 de cada 3 cafés los tomé afuera.</li>
-      <li><strong>Del Latte:</strong> la mitad de todo lo que tomé (22 de 46) fue latte.</li>
-      <li><strong>Ritual:</strong> el espresso en casa es mi despertador; el latte, mi recompensa.</li>
-      <li><strong>Colombian Flare:</strong> 1 de cada 4 cafés fue colombiano, y fueron los que mejor puntuaron.</li>
-    </ul>
-  </div>
-  <p class="method"><strong>Sobre los datos:</strong> registro manual de 46 cafés entre el 27/11/2026 y el 11/12/2026, en un Excel con
-    cinco variables: fecha, preparación, categoría (casa / delivery / afuera), opinión (rico / ahí va / malo; en el Excel original el término medio era "no tanto") y Colombian Flare (sí / no).
-    El orden del día se deduce del orden de registro.</p>
-</section>
-</main>
-
-<footer>
-  <p class="firma">Hecho por <strong>Alberto González</strong> <span class="flag" role="img" aria-label="bandera de Colombia"></span> · Visualización de Datos, ITBA 2026</p>
-  <a href="#inicio">Volver al inicio ↑</a>
-</footer>
-
-<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
-
-<script src="js/data.js?v=7"></script>
-<script src="js/app.js?v=7"></script>
+  <h1>Tableau Public</h1>
+  <div class='tableauPlaceholder' id='viz1796485907263' style='position: relative'><noscript><a href='#'><img alt='Precios Nafta CABA ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;TG&#47;TG9JSMRFY&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='path' value='shared&#47;TG9JSMRFY' /> <param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;TG&#47;TG9JSMRFY&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='es-ES' /><param name='filter' value='publish=yes' /><param name='filter' value='showOnboarding=true' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1796485907263');                    var vizElement = divElement.getElementsByTagName('object')[0];                    vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';                    var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
 </body>
 </html>
